@@ -7,4 +7,4 @@ edition = "2021"
 
 [dependencies]
 itertools = "0.15.0"
-#aoc_lib = { path = "../aoc-lib" }
+aoc_lib = { path = "../aoc-lib" }
