@@ -69,11 +69,11 @@ impl<T> DirectedGraph<T> for AdjacencyListGraph<T> {
         self.data.iter().filter(move |(_, b)| b == node)
     }
 
-    fn outgoing_edges(&self, _node: &T) -> impl Iterator<Item = &(T, T)>
+    fn outgoing_edges(&self, node: &T) -> impl Iterator<Item = &(T, T)>
     where
         T: Eq + 'static,
     {
-        Vec::new().into_iter()
+        self.data.iter().filter(move |(b, _)| b == node)
     }
 
     fn pop_outgoing_edge(&mut self, node: &T) -> Option<(T, T)>
